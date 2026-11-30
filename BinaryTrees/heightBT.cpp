@@ -30,39 +30,50 @@ Node* buildTree(vector<int> preorder){
     return root;
 }
 
-static int height = 1;
+//static int height = 1;
 
-void levelOrder(Node* root){
-    queue<Node*> q;
-    q.push(root);
-    q.push(NULL);
+// void levelOrder(Node* root){
+//     queue<Node*> q;
+//     q.push(root);
+//     q.push(NULL);
 
-    while(q.size() != 0){
-        Node* cur = q.front();
-        q.pop();
-        if(cur == NULL){
-            if(!q.empty()){
-                height++;
-                cout<<endl;
-                q.push(NULL);
-                continue;
-            }
-            else{
-                break;
-            }
-        }
+//     while(q.size() != 0){
+//         Node* cur = q.front();
+//         q.pop();
+//         if(cur == NULL){
+//             if(!q.empty()){
+//                 height++;
+//                 cout<<endl;
+//                 q.push(NULL);
+//                 continue;
+//             }
+//             else{
+//                 break;
+//             }
+//         }
         
-        cout<<cur->data<<" ";
+//         cout<<cur->data<<" ";
 
-        if(cur->left != NULL){
-            q.push(cur->left);
-        }
-        if(cur->right != NULL){
-            q.push(cur->right);
-        }
+//         if(cur->left != NULL){
+//             q.push(cur->left);
+//         }
+//         if(cur->right != NULL){
+//             q.push(cur->right);
+//         }
+//     }
+
+//     return;
+// }
+
+int height(Node* root){
+    if(root == NULL){
+        return 0;
     }
 
-    return;
+    int leftht = height(root->left);
+    int rightht = height(root->right);
+
+    return max(leftht, rightht)+1;
 }
 
 int main(){
@@ -70,9 +81,11 @@ int main(){
 
     Node* root =  buildTree(preorder);
 
-    levelOrder(root);
+    //levelOrder(root);
 
-    cout<<"Height of the tree is:"<<height<<endl;
+    int h = height(root);
+
+    cout<<"Height of the tree is:"<<h<<endl;
 
     return 0;
 }
