@@ -30,19 +30,15 @@ Node* buildTree(vector<int> preorder){
     return root;
 }
 
-static int c = 0;
-
-void count(Node* root){
+int count(Node* root){
     if(root == NULL){
-        return;
+        return 0;
     }
-
-    c++;
     
-    count(root->left);
-    count(root->right);
+    int leftc = count(root->left);
+    int rightc = count(root->right);
 
-    return;
+    return leftc + rightc + 1;
 }
 
 int main(){
@@ -50,7 +46,7 @@ int main(){
 
     Node* root =  buildTree(preorder);
 
-    count(root);
+    int c = count(root);
 
     cout<<c<<endl;
 
